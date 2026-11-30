@@ -1,0 +1,84 @@
+name: quick-start
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quick-start:
+    name: ${{ matrix.language }} ${{ matrix.framework }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: pt, page: index.html, framework: net10.0, sdk: 10.0.x, sdkFloor: 10.0.100 }
+          - { language: en, page: en/index.html, framework: net10.0, sdk: 10.0.x, sdkFloor: 10.0.100 }
+          - { language: pt, page: index.html, framework: net8.0, sdk: 8.0.x, sdkFloor: 8.0.100 }
+          - { language: en, page: en/index.html, framework: net8.0, sdk: 8.0.x, sdkFloor: 8.0.100 }
+    env:
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+      LANGUAGE: ${{ matrix.language }}
+      PAGE: ${{ matrix.page }}
+      FRAMEWORK: ${{ matrix.framework }}
+      SDK_FLOOR: ${{ matrix.sdkFloor }}
+      SCRIPT: ${{ github.workspace }}/.github/scripts/quick-start.mjs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+
+      - name: Make a new project the way the page says, on the SDK of this framework
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/reader"
+          cd "$RUNNER_TEMP/reader"
+          printf '{ "sdk": { "version": "%s", "rollForward": "latestFeature" } }\n' "$SDK_FLOOR" > global.json
+          dotnet --version
+          dotnet new webapi -n QuickStart
+          grep -q "<TargetFramework>$FRAMEWORK</TargetFramework>" QuickStart/QuickStart.csproj
+
+      - name: Install the packages the page lists, with no version
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reader/QuickStart"
+          node "$SCRIPT" packages "$GITHUB_WORKSPACE/$PAGE" | while IFS= read -r command; do
+            echo "+ $command"
+            $command
+          done
+
+      - name: Show the versions NuGet resolved
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reader/QuickStart"
+          dotnet list package
+
+      - name: Paste the code of the page
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reader/QuickStart"
+          node "$SCRIPT" program "$GITHUB_WORKSPACE/$PAGE" "$FRAMEWORK" Program.cs
+          cat Program.cs
+
+      - name: Build, and say which page and which framework broke
+        run: |
+          cd "$RUNNER_TEMP/reader/QuickStart"
+          set +e
+          dotnet build -c Release -p:WarningsAsErrors=CS0618 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=The quick start does not compile ($LANGUAGE, $FRAMEWORK)::The code on $PAGE, pasted into a new dotnet new webapi project on $FRAMEWORK, does not build with the latest NetApiFlow on nuget.org."
+            grep -E ": error " build.log | sort -u | sed 's/^/::error::/'
+            exit 1
+          fi
