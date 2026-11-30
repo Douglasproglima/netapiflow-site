@@ -174,7 +174,7 @@ builder.Services.<span class="c-fn">AddNetApiFlowDashboard</span>();
     app.<span class="c-fn">MapOpenApi</span>();
 }
 
-app.<span class="c-fn">MapNetApiFlowDashboard</span>(); <span class="c-cmt">// mounted at /flow by default</span>
+app.<span class="c-fn">UseNetApiFlowDashboard</span>(); <span class="c-cmt">// mounted at /flow by default</span>
 
 app.<span class="c-fn">MapGet</span>("/hello", () =&gt; "Hello");
 
