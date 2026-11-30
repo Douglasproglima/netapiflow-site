@@ -39,6 +39,11 @@ monograma, paleta de cores, tipografia e ícones de estado.
 ├── index.html        # página em português, idioma padrão
 ├── en/
 │   └── index.html    # página em inglês
+├── .github/
+│   ├── workflows/
+│   │   └── quick-start.yml   # cola e compila o quick start das duas páginas
+│   └── scripts/
+│       └── quick-start.mjs   # tira da página o código do quick start
 └── assets/
     ├── site.css      # estilo compartilhado pelas duas páginas
     ├── logo-mark-*.svg
@@ -95,6 +100,27 @@ dos arquivos do Angular levam hash, então copiar por cima deixaria arquivo velh
    - um link direto como `/netapiflow-site/demo/history` abre a tela, e não o 404.
 
 6. Remova o worktree (`git worktree remove`) e publique: um push em `main` atualiza o site na hora.
+
+## O quick start é compilado
+
+O workflow `.github/workflows/quick-start.yml` confere o quick start das duas páginas. Para cada
+idioma, em `net10.0` e em `net8.0`, ele cria um `dotnet new webapi` novo, instala os pacotes do
+nuget.org sem versão, como o leitor instala, imprime as versões que o restore resolveu, cola o
+código que a página mostra e compila. Um nome obsoleto (aviso `CS0618`) também falha o passo.
+
+Roda em toda PR, a cada push em `main` e toda segunda-feira, porque o nuget.org pode publicar uma
+versão que quebre o quick start sem nenhuma PR do site.
+
+O código vem da própria página: dos blocos `pre` de ids `quick-start-packages`,
+`quick-start-program` e `quick-start-net8`. Não mude esses ids sem mudar o script. Ele mora em
+`.github/` porque o Jekyll não publica pasta que começa com ponto, e qualquer outro lugar viraria
+página pública.
+
+No `net8.0` o passo monta o `Program.cs` como a página manda. Mantém o que o modelo gerou, deixa
+`AddOpenApi` e `MapOpenApi` de fora, troca o `AddNetApiFlow()` pela linha do bloco
+`quick-start-net8` e leva os `using`, o `AddNetApiFlowDashboard()` e o `MapNetApiFlowDashboard()`
+do bloco do .NET 10 para depois de `var builder` e de `var app`. Se o modelo do `dotnet new webapi`
+mudar e essas duas linhas sumirem, o passo falha dizendo qual linha procurou.
 
 ## Deploy
 
