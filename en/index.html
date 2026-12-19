@@ -123,7 +123,7 @@
       <div class="card pillar">
         <span class="tag tag--warning">OTLP</span>
         <h3>Interops with your stack</h3>
-        <p>Exports the same trace to Jaeger, Tempo, Aspire Dashboard, Honeycomb, or any OpenTelemetry-compatible collector. Native Npgsql, HttpClient and SqlClient ingestion (Microsoft.Data.SqlClient driver 6.0 or newer), no duplicate spans.</p>
+        <p>Exports the same trace to Jaeger, Tempo, Aspire Dashboard, Honeycomb, Datadog, or any OpenTelemetry-compatible collector. Native Npgsql, HttpClient and SqlClient ingestion (Microsoft.Data.SqlClient driver 6.0 or newer), no duplicate spans.</p>
       </div>
       <div class="card pillar">
         <span class="tag tag--success">Insights</span>
@@ -142,6 +142,32 @@
       </div>
     </div>
     <p class="section-lead" style="margin-top: 28px;">And more: side-by-side diff between two executions, a trace exported as a file to take anywhere, smart sampling that keeps only what matters, log/exception correlation per step, and a deploy marker on the history timeline to correlate an incident with someone else's deploy.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Datadog</p>
+    <h2 class="h2">The trace in Datadog</h2>
+    <p class="section-lead">NetApiFlow sends its traces to Datadog over OTLP, with no Agent and no Collector. This is the same request, seen in Datadog. The <a href="https://github.com/Douglasproglima/netapiflow/blob/main/docs/guides/datadog.md">guide</a> has the steps.</p>
+    <div class="shots">
+      <figure class="card shot">
+        <img src="../assets/datadog/datadog-spans-list.png" alt="The list of spans of the service orders-api in Datadog APM, with the route, the service call and the SQL command of each request" width="1266" height="778" loading="lazy">
+        <figcaption>Each request becomes one trace, with one span for each step: the route, the service call and the SQL command.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="../assets/datadog/datadog-trace-flame-chart.png" alt="The trace of one request in the Datadog flame chart, with the route, the service call and the SQL command nested" width="993" height="858" loading="lazy">
+        <figcaption>The flame chart nests the steps and shows the time of each one.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="../assets/datadog/datadog-sql-span-attributes.png" alt="The attributes of the SQL span in Datadog, with the text of the command" width="993" height="858" loading="lazy">
+        <figcaption>The text of the SQL command. NetApiFlow sends it as <code>db.query.text</code>, and Datadog shows it as <code>db.statement.text</code>.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="../assets/datadog/datadog-search-by-netapiflow-trace-id.png" alt="A Datadog search by netapiflow.trace_id that finds the three spans of one request" width="1284" height="505" loading="lazy">
+        <figcaption>A search by <code>netapiflow.trace_id</code> finds the request that you have open in the NetApiFlow dashboard.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
