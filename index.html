@@ -122,7 +122,7 @@
       <div class="card pillar">
         <span class="tag tag--warning">OTLP</span>
         <h3>Interopera com seu stack</h3>
-        <p>Exporta o mesmo trace pro Jaeger, Tempo, Aspire Dashboard, Honeycomb ou qualquer coletor compatível com OpenTelemetry. Ingestão nativa de Npgsql, HttpClient e SqlClient (driver Microsoft.Data.SqlClient 6.0 ou mais novo), sem duplicar span.</p>
+        <p>Exporta o mesmo trace pro Jaeger, Tempo, Aspire Dashboard, Honeycomb, Datadog ou qualquer coletor compatível com OpenTelemetry. Ingestão nativa de Npgsql, HttpClient e SqlClient (driver Microsoft.Data.SqlClient 6.0 ou mais novo), sem duplicar span.</p>
       </div>
       <div class="card pillar">
         <span class="tag tag--success">Insights</span>
@@ -141,6 +141,32 @@
       </div>
     </div>
     <p class="section-lead" style="margin-top: 28px;">E mais: diff entre duas execuções lado a lado, trace exportado como arquivo pra levar pra qualquer lugar, sampling inteligente pra reter só o que importa, log/exceção correlacionados por etapa, e um marco de deploy na linha do tempo do histórico, pra correlacionar um incidente com um deploy de outra pessoa.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Datadog</p>
+    <h2 class="h2">O trace no Datadog</h2>
+    <p class="section-lead">O NetApiFlow manda os traces ao Datadog por OTLP, sem Agent e sem Collector. Os prints vêm do app de exemplo do guia, uma requisição vista no Datadog. O <a href="https://github.com/Douglasproglima/netapiflow/blob/main/docs/guides/datadog.md">guia, em inglês</a>, tem os passos. Os prints são do Datadog, que está em inglês.</p>
+    <div class="shots">
+      <figure class="card shot">
+        <img src="assets/datadog/datadog-spans-list.png" alt="A lista de spans do serviço orders-api no APM do Datadog, com a rota, a chamada do serviço e o comando SQL de cada requisição" width="1266" height="778" loading="lazy">
+        <figcaption>Cada requisição vira um trace, com um span para cada etapa: a rota, a chamada do serviço e o comando SQL.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="assets/datadog/datadog-trace-flame-chart.png" alt="O trace de uma requisição no flame chart do Datadog, com a rota, a chamada do serviço e o comando SQL aninhados" width="993" height="858" loading="lazy">
+        <figcaption>O flame chart mostra as etapas aninhadas e o tempo de cada uma.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="assets/datadog/datadog-sql-span-attributes.png" alt="Os atributos do span de SQL no Datadog, com o texto do comando" width="993" height="858" loading="lazy">
+        <figcaption>O texto do comando SQL. O NetApiFlow o envia como <code>db.query.text</code>, e o Datadog o mostra como <code>db.statement.text</code>.</figcaption>
+      </figure>
+      <figure class="card shot">
+        <img src="assets/datadog/datadog-search-by-netapiflow-trace-id.png" alt="Uma busca no Datadog por netapiflow.trace_id que acha os três spans de uma requisição" width="1284" height="505" loading="lazy">
+        <figcaption>Uma busca por <code>netapiflow.trace_id</code> acha a requisição que você tem aberta no dashboard do NetApiFlow.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
