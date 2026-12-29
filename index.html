@@ -78,7 +78,7 @@
       <div class="principle">
         <p class="num">04</p>
         <h3>Overhead medido</h3>
-        <p>Coleta assíncrona e desligável por ambiente. Medido na 0.7.0 com BenchmarkDotNet, no .NET 8 e no .NET 10, num notebook que também rodava outros programas, então leia como ordem de grandeza. O rastreamento soma cerca de 15 a 55 microssegundos a uma requisição sem nenhuma etapa marcada, e cerca de 35 a 65 com quatro etapas aninhadas, o que é de 3 a 8 vezes o custo da mesma requisição sem o pacote. Com Enabled = false soma de 2 a 9 microssegundos a uma requisição sem etapa marcada. O <a href="https://github.com/Douglasproglima/netapiflow/blob/main/README.pt-BR.md#desempenho-e-overhead">benchmark publicado</a>, não estimado.</p>
+        <p>Coleta assíncrona e desligável por ambiente. Medido na 0.7.0 com BenchmarkDotNet, no .NET 8 e no .NET 10, num notebook que também rodava outros programas, então leia como ordem de grandeza. O rastreamento soma cerca de 15 a 55 microssegundos a uma requisição sem nenhuma etapa marcada, e cerca de 35 a 65 com quatro etapas aninhadas, o que é de 3 a 8 vezes o custo da mesma requisição sem o pacote. Com Enabled = false soma de 2 a 9 microssegundos a uma requisição sem etapa marcada. O <a href="https://github.com/Douglasproglima/netapiflow/blob/main/README.pt-BR.md#desempenho-e-overhead">benchmark e o método dele</a> estão publicados.</p>
       </div>
     </div>
   </div>
@@ -130,7 +130,7 @@
         <p>Detector de N+1 automático no grafo, mapa de arquitetura construído a partir de centenas de execuções reais, e uma visão agregada das rotas mais lentas e com mais erro.</p>
       </div>
       <div class="card pillar">
-        <span class="tag tag--flow">Runner</span>
+        <span class="tag tag--flow">Executor</span>
         <h3>Testa uma rota sem sair do dashboard</h3>
         <p>Monta o formulário direto do documento OpenAPI da sua própria API e dispara a requisição de verdade. Numa rota protegida, cole o token uma vez: o header certo é aplicado automaticamente em cada requisição, sem copiar e colar de novo.</p>
       </div>
@@ -181,7 +181,7 @@
 <span class="c-kw">dotnet</span> add package NetApiFlow.Dashboard</pre>
     </div>
     <p class="section-lead" style="margin-top: 24px;">Atualize os pacotes NetApiFlow juntos. Cada pacote pede o núcleo exatamente na sua própria versão. Se não combinarem, o NuGet avisa na hora do restore: NU1605 (um erro) quando o núcleo é mais velho do que o pacote precisa, NU1608 (um aviso) quando é mais novo.</p>
-    <p class="section-lead" style="margin-top: 24px;">Depois coloque isto no Program.cs. No .NET 10, AddOpenApi e MapOpenApi são do próprio modelo, então mantenha as duas: o Runner lista os seus endpoints a partir do documento OpenAPI da sua aplicação. A linha /hello representa os seus próprios endpoints.</p>
+    <p class="section-lead" style="margin-top: 24px;">Depois coloque isto no Program.cs. No .NET 10, AddOpenApi e MapOpenApi são do próprio modelo, então mantenha as duas: o Executor lista os seus endpoints a partir do documento OpenAPI da sua aplicação. A linha /hello representa os seus próprios endpoints.</p>
     <div class="card codeblock" style="margin-top: 24px;">
       <div class="filename"><span>Program.cs</span><span>.NET 10</span></div>
       <pre id="quick-start-program"><span class="c-kw">using</span> NetApiFlow;
@@ -205,13 +205,13 @@ app.<span class="c-fn">MapGet</span>("/hello", () =&gt; "Hello");
 
 app.<span class="c-fn">Run</span>();</pre>
     </div>
-    <p class="section-lead" style="margin-top: 24px;">Controllers MVC e endpoints de Minimal API viram uma etapa sozinhos, sem nada para marcar. Uma requisição que não casa com nenhuma rota continua listada, com zero etapas. Para desenhar também as camadas abaixo do endpoint, veja <a href="https://github.com/Douglasproglima/netapiflow/blob/main/README.pt-BR.md#formas-de-marcar-etapas">Formas de marcar etapas</a> no README.</p>
-    <p class="section-lead" style="margin-top: 24px;">No .NET 8, o modelo dotnet new webapi não tem AddOpenApi nem MapOpenApi. Ele usa o Swashbuckle, então colar essas duas linhas dá CS1061. Mantenha o que o modelo gerou, deixe as duas linhas de fora e aponte o Runner para o documento que o Swashbuckle serve:</p>
+    <p class="section-lead" style="margin-top: 24px;">Controllers MVC e endpoints de Minimal API viram uma etapa sozinhos, sem nada para marcar. Uma requisição que não casa com nenhuma rota continua listada, em geral sem etapas. Para desenhar também as camadas abaixo do endpoint, veja <a href="https://github.com/Douglasproglima/netapiflow/blob/main/README.pt-BR.md#formas-de-marcar-etapas">Formas de marcar etapas</a> no README.</p>
+    <p class="section-lead" style="margin-top: 24px;">No .NET 8, o modelo dotnet new webapi não tem AddOpenApi nem MapOpenApi. Ele usa o Swashbuckle, então colar essas duas linhas dá CS1061. Mantenha o que o modelo gerou, deixe as duas linhas de fora e aponte o Executor para o documento que o Swashbuckle serve:</p>
     <div class="card codeblock" style="margin-top: 24px;">
       <div class="filename"><span>Program.cs</span><span>.NET 8</span></div>
       <pre id="quick-start-net8">builder.Services.<span class="c-fn">AddNetApiFlow</span>(options =&gt; options.OpenApiDocumentPath = "/swagger/v1/swagger.json");</pre>
     </div>
-    <p class="section-lead" style="margin-top: 24px;">Sem esse caminho, o Runner diz que não conseguiu carregar o documento OpenAPI e não lista nenhum endpoint. Nada mais muda.</p>
+    <p class="section-lead" style="margin-top: 24px;">Sem esse caminho, o Executor diz que não conseguiu carregar o documento OpenAPI e não lista nenhum endpoint. Nada mais muda.</p>
 
     <h2 class="h2" style="margin-top: 56px;">Toda etapa, cor, ícone e texto</h2>
     <p class="section-lead">Estado nunca é só cor. Continua legível em escala de cinza, para quem tem daltonismo, e numa impressão em preto e branco.</p>

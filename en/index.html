@@ -206,7 +206,7 @@ app.<span class="c-fn">MapGet</span>("/hello", () =&gt; "Hello");
 
 app.<span class="c-fn">Run</span>();</pre>
     </div>
-    <p class="section-lead" style="margin-top: 24px;">MVC controllers and Minimal API endpoints become a step on their own, with nothing to mark. A request that matches no route is still listed, with zero steps. To draw the layers under the endpoint too, see <a href="https://github.com/Douglasproglima/netapiflow#marking-forms">Marking forms</a> in the README.</p>
+    <p class="section-lead" style="margin-top: 24px;">MVC controllers and Minimal API endpoints become a step on their own, with nothing to mark. A request that matches no route is still listed, usually with no steps. To draw the layers under the endpoint too, see <a href="https://github.com/Douglasproglima/netapiflow#marking-forms">Marking forms</a> in the README.</p>
     <p class="section-lead" style="margin-top: 24px;">On .NET 8, the dotnet new webapi template has no AddOpenApi and no MapOpenApi. It uses Swashbuckle, so pasting those two lines gives CS1061. Keep what the template generated, leave the two lines out, and point the Runner at the document Swashbuckle serves:</p>
     <div class="card codeblock" style="margin-top: 24px;">
       <div class="filename"><span>Program.cs</span><span>.NET 8</span></div>
